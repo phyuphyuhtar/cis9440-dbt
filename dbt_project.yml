@@ -36,4 +36,4 @@ models:
           +materialized: table
 
     warehouse:
-      +enabled: false
+      +enabled: true
