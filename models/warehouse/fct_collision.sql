@@ -35,13 +35,11 @@ LEFT JOIN {{ ref('dim_time_of_day') }} AS crash_hour
         EXTRACT(HOUR FROM collision.parsed_crash_time), -1
     )
 LEFT JOIN {{ ref('dim_location') }} AS location
-    ON location.borough = COALESCE(NULLIF(collision.borough, 'UNSPECIFIED'), 'UNKNOWN')
-    AND location.zip_code = COALESCE(collision.incident_zip, 'UNKNOWN')
+    ON location.borough IS NOT DISTINCT FROM collision.borough
+    AND location.zip IS NOT DISTINCT FROM collision.zip
 LEFT JOIN {{ ref('dim_contributing_factor') }} AS factor
     ON factor.contributing_factor = COALESCE(
         collision.contributing_factor_vehicle_1, 'Unknown'
     )
 LEFT JOIN {{ ref('dim_vehicle_type') }} AS vehicle
     ON vehicle.vehicle_type = COALESCE(collision.vehicle_type_code1, 'Unknown')
-    
-    
