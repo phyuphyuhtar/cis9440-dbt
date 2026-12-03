@@ -25,14 +25,17 @@ LEFT JOIN {{ ref('dim_date') }} AS created
 LEFT JOIN {{ ref('dim_date') }} AS closed
     ON closed.full_date = DATE(requests.closed_at)
 LEFT JOIN {{ ref('dim_time_of_day') }} AS request_time
-    ON request_time.time_key = COALESCE(EXTRACT(HOUR FROM requests.created_at), -1)
+    ON request_time.time_key = COALESCE(
+        EXTRACT(HOUR FROM requests.created_at), -1
+    )
 LEFT JOIN {{ ref('dim_location') }} AS location
-    ON location.borough = COALESCE(NULLIF(requests.borough, 'UNSPECIFIED'), 'UNKNOWN')
-    AND location.zip_code = COALESCE(requests.incident_zip, 'UNKNOWN')
+    ON location.borough IS NOT DISTINCT FROM requests.borough
+    AND location.zip IS NOT DISTINCT FROM requests.incident_zip
 LEFT JOIN {{ ref('dim_problem') }} AS problem
     ON problem.problem_type = COALESCE(requests.complaint_type, 'Unknown')
     AND problem.problem_detail = COALESCE(requests.descriptor, 'Unknown')
 LEFT JOIN {{ ref('dim_request_status') }} AS request_status
     ON request_status.status = COALESCE(requests.status, 'Unknown')
-    AND request_status.intake_channel = COALESCE(requests.intake_channel, 'Unknown')
-    
+    AND request_status.intake_channel = COALESCE(
+        requests.intake_channel, 'Unknown'
+    )
