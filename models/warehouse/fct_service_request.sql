@@ -32,8 +32,12 @@ LEFT JOIN {{ ref('dim_location') }} AS location
     ON location.borough IS NOT DISTINCT FROM requests.borough
     AND location.zip IS NOT DISTINCT FROM requests.incident_zip
 LEFT JOIN {{ ref('dim_problem') }} AS problem
-    ON problem.problem_type = COALESCE(requests.complaint_type, 'Unknown')
-    AND problem.problem_detail = COALESCE(requests.descriptor, 'Unknown')
+    ON problem.problem_type = COALESCE(
+        NULLIF(TRIM(requests.complaint_type), ''), 'UNKNOWN'
+    )
+    AND problem.problem_detail = COALESCE(
+        NULLIF(TRIM(requests.descriptor), ''), 'UNKNOWN'
+    )
 LEFT JOIN {{ ref('dim_request_status') }} AS request_status
     ON request_status.status = COALESCE(requests.status, 'Unknown')
     AND request_status.intake_channel = COALESCE(
