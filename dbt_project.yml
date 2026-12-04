@@ -32,8 +32,6 @@ models:
         conformed:
           +materialized: table
 
-        dot_311:
-          +materialized: table
 
     warehouse:
       +enabled: true
