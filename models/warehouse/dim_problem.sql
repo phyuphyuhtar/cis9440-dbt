@@ -16,5 +16,12 @@ SELECT
     REGEXP_CONTAINS(
         LOWER(CONCAT(problem_type, ' ', problem_detail)),
         r'pothole|sidewalk|street|highway|bridge|traffic signal|bike lane'
-    ) AS is_infrastructure_request
+    ) AS is_infrastructure_request,
+    CASE
+        WHEN LOWER(problem_detail) LIKE '%sidewalk%' THEN 'sidewalk'
+        WHEN LOWER(problem_detail) LIKE '%street%' THEN 'street'
+        WHEN LOWER(problem_detail) LIKE '%bike%' THEN 'bike'
+        WHEN LOWER(problem_detail) LIKE '%highway%' THEN 'highway'
+        ELSE 'other'
+    END AS complaint_category
 FROM problems
