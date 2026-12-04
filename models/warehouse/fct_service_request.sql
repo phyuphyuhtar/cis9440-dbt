@@ -19,7 +19,7 @@ SELECT DISTINCT
     requests.community_board,
     requests.latitude,
     requests.longitude
-FROM {{ ref('stg_service_requests_dot') }} AS requests
+FROM {{ ref('stg_nyc_311_dot') }} AS requests
 LEFT JOIN {{ ref('dim_date') }} AS created
     ON created.full_date = DATE(requests.created_at)
 LEFT JOIN {{ ref('dim_date') }} AS closed

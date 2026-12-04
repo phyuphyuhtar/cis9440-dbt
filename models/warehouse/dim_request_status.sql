@@ -4,7 +4,7 @@ WITH request_statuses AS (
     SELECT DISTINCT
         COALESCE(status, 'Unknown') AS status,
         COALESCE(intake_channel, 'Unknown') AS intake_channel
-    FROM {{ ref('stg_service_requests_dot') }}
+    FROM {{ ref('stg_nyc_311_dot') }}
 )
 
 SELECT

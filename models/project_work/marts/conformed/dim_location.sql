@@ -13,11 +13,6 @@ stg_second AS (
     FROM {{ ref('stg_motor_vehicle_collisions_2025') }}
 ),
 
-stg_311_fact AS (
-    SELECT borough, incident_zip AS zip
-    FROM {{ ref('stg_service_requests_dot') }}
-),
-
 all_locations AS (
     SELECT borough, zip
     FROM stg_311
@@ -27,12 +22,6 @@ all_locations AS (
 
     SELECT borough, zip
     FROM stg_second
-    WHERE borough IS NOT NULL OR zip IS NOT NULL
-
-    UNION DISTINCT
-
-    SELECT borough, zip
-    FROM stg_311_fact
     WHERE borough IS NOT NULL OR zip IS NOT NULL
 ),
 

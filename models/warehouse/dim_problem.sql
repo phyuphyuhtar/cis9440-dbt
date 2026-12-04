@@ -4,7 +4,7 @@ WITH problems AS (
     SELECT DISTINCT
         COALESCE(NULLIF(TRIM(complaint_type), ''), 'UNKNOWN') AS problem_type,
         COALESCE(NULLIF(TRIM(descriptor), ''), 'UNKNOWN') AS problem_detail
-    FROM {{ ref('stg_service_requests_dot') }}
+    FROM {{ ref('stg_nyc_311_dot') }}
 )
 
 SELECT

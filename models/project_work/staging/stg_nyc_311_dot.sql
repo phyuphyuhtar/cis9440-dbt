@@ -91,5 +91,11 @@ cleaned AS (
     QUALIFY ROW_NUMBER() OVER (PARTITION BY unique_key ORDER BY created_date DESC) = 1
 )
 
-SELECT * FROM cleaned
--- All should be part of this table after running: stg_nyc_311_dot
+SELECT
+    cleaned.*,
+    request_id AS service_request_id,
+    created_date AS created_at,
+    closed_date AS closed_at,
+    zip AS incident_zip,
+    method_of_submission AS intake_channel
+FROM cleaned
