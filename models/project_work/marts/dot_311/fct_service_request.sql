@@ -1,4 +1,4 @@
-{{ config(materialized='table', schema='warehouse') }}
+{{ config(materialized='table', schema='nyc_homework_warehouse_marts') }}
 
 SELECT DISTINCT
     TO_HEX(SHA256(requests.service_request_id)) AS service_request_key,
@@ -31,7 +31,7 @@ LEFT JOIN {{ ref('dim_time_of_day') }} AS request_time
 LEFT JOIN {{ ref('dim_location') }} AS location
     ON location.borough IS NOT DISTINCT FROM requests.borough
     AND location.zip IS NOT DISTINCT FROM requests.incident_zip
-LEFT JOIN {{ ref('dim_problem') }} AS problem
+LEFT JOIN {{ ref('dim_complaint_type') }} AS problem
     ON problem.problem_type = COALESCE(
         NULLIF(TRIM(requests.complaint_type), ''), 'UNKNOWN'
     )

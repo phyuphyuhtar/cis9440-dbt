@@ -1,4 +1,4 @@
-{{ config(materialized='table', schema='warehouse') }}
+{{ config(materialized='table', schema='nyc_homework_warehouse_marts') }}
 
 WITH request_statuses AS (
     SELECT DISTINCT
