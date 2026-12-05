@@ -33,6 +33,3 @@ models:
           +materialized: table
 
 
-    warehouse:
-      +enabled: true
-      
